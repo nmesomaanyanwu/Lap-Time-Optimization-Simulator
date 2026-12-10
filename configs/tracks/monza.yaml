@@ -1,0 +1,46 @@
+# Simplified Monza-inspired layout (high-speed with chicanes)
+default_width: 12.0
+
+segments:
+  - type: straight
+    length: 800
+  - type: corner
+    radius: 30
+    angle: 160
+    direction: right
+  - type: straight
+    length: 200
+  - type: corner
+    radius: 50
+    angle: 70
+    direction: left
+  - type: straight
+    length: 350
+  - type: corner
+    radius: 35
+    angle: 90
+    direction: right
+  - type: straight
+    length: 600
+  - type: corner
+    radius: 80
+    angle: 150
+    direction: right
+  - type: straight
+    length: 250
+  - type: corner
+    radius: 25
+    angle: 90
+    direction: left
+  - type: straight
+    length: 150
+  - type: corner
+    radius: 25
+    angle: 90
+    direction: right
+  - type: straight
+    length: 300
+  - type: corner
+    radius: 60
+    angle: 100
+    direction: right

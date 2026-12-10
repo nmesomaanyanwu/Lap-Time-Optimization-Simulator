@@ -1,0 +1,11 @@
+{
+  "sim_time": 47.24999999999917,
+  "lap_completed": true,
+  "termination_reason": "lap_completed",
+  "total_progress": 1.0012244897959184,
+  "total_reward": 1052.922682721709,
+  "max_speed_ms": 63.94697492949734,
+  "steps": 945,
+  "track": "simple_oval",
+  "track_length_m": 1219.9999999999993
+}

@@ -1,0 +1,81 @@
+# Silverstone-inspired layout — approximate, not geographically accurate.
+# Mix of fast sweepers and slower corners. Net turn = 360° right.
+# Total length ~3400m.
+default_width: 12.0
+
+segments:
+  # Wellington Straight
+  - type: straight
+    length: 400
+  # Copse (fast right)
+  - type: corner
+    radius: 120
+    angle: 60
+    direction: right
+  # Short straight to Maggotts
+  - type: straight
+    length: 100
+  # Maggotts-Becketts-Chapel (S-curves)
+  - type: corner
+    radius: 80
+    angle: 40
+    direction: left
+  - type: corner
+    radius: 60
+    angle: 60
+    direction: right
+  - type: corner
+    radius: 80
+    angle: 40
+    direction: left
+  - type: corner
+    radius: 60
+    angle: 50
+    direction: right
+  # Hangar Straight
+  - type: straight
+    length: 500
+  # Stowe (medium right)
+  - type: corner
+    radius: 80
+    angle: 80
+    direction: right
+  # Short straight
+  - type: straight
+    length: 150
+  # Club (right hairpin)
+  - type: corner
+    radius: 50
+    angle: 90
+    direction: right
+  # Back straight
+  - type: straight
+    length: 300
+  # Abbey (fast left chicane entry)
+  - type: corner
+    radius: 100
+    angle: 40
+    direction: left
+  - type: corner
+    radius: 80
+    angle: 30
+    direction: right
+  # Farm straight
+  - type: straight
+    length: 200
+  # Village-Loop
+  - type: corner
+    radius: 60
+    angle: 70
+    direction: right
+  # Short straight
+  - type: straight
+    length: 150
+  # Brooklands-Luffield
+  - type: corner
+    radius: 50
+    angle: 40
+    direction: right
+  # Pit straight back to start
+  - type: straight
+    length: 350

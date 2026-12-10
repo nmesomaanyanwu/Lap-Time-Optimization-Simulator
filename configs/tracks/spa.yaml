@@ -1,0 +1,44 @@
+# Simplified Spa-inspired layout (elevation changes approximated as curvature)
+default_width: 10.0
+
+segments:
+  - type: straight
+    length: 300
+  - type: corner
+    radius: 200
+    angle: 30
+    direction: right
+  - type: corner
+    radius: 40
+    angle: 120
+    direction: left
+  - type: straight
+    length: 500
+  - type: corner
+    radius: 30
+    angle: 180
+    direction: right
+  - type: straight
+    length: 350
+  - type: corner
+    radius: 100
+    angle: 60
+    direction: left
+  - type: straight
+    length: 700
+  - type: corner
+    radius: 50
+    angle: 90
+    direction: right
+  - type: straight
+    length: 400
+  - type: corner
+    radius: 35
+    angle: 130
+    direction: right
+  - type: straight
+    length: 200
+  - type: corner
+    radius: 80
+    angle: 70
+    direction: left

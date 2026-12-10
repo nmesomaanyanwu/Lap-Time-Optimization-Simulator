@@ -1,0 +1,11 @@
+{
+  "sim_time": 284.3499999998864,
+  "lap_completed": true,
+  "termination_reason": "lap_completed",
+  "total_progress": 1.0002155172413794,
+  "total_reward": 796.1013277294808,
+  "max_speed_ms": 51.31404818962661,
+  "steps": 5687,
+  "track": "silverstone_2023",
+  "track_length_m": 5887.051673604014
+}

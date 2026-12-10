@@ -1,0 +1,15 @@
+# High-downforce configuration for tight circuits
+vehicle:
+  mass: 810.0
+  wheelbase: 3.5
+  cg_to_front: 1.65
+  cg_to_rear: 1.85
+  cg_height: 0.28
+  max_steer_angle: 0.349
+  yaw_inertia: 1250.0
+
+# Override aero coefficients (used by AeroParams)
+aero:
+  Cd: 1.2
+  Cl: 4.5
+  frontal_area: 1.6

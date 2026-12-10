@@ -1,0 +1,9 @@
+# Default F1-like car configuration
+vehicle:
+  mass: 798.0
+  wheelbase: 3.5
+  cg_to_front: 1.7
+  cg_to_rear: 1.8
+  cg_height: 0.3
+  max_steer_angle: 0.349  # ~20 degrees in radians
+  yaw_inertia: 1200.0
