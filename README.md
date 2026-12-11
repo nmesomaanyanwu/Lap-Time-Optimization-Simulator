@@ -4,6 +4,8 @@ A reinforcement learning environment for optimizing F1-style lap times using a b
 
 ![Comparison Plot](results/comparison_simple_oval.png)
 
+**[Live Replay Viewer Demo](https://claude.ai/artifact/YMzWZ6miKXBSWxEYgSjvx4)** — watch the baseline controller race the simple oval track with live telemetry gauges.
+
 ## Architecture
 
 <p align="center">
