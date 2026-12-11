@@ -1,0 +1,11 @@
+{
+  "sim_time": 20.700000000000436,
+  "lap_completed": false,
+  "termination_reason": "reverse",
+  "total_progress": -0.14629120879120883,
+  "total_reward": -167.6153861884899,
+  "max_speed_ms": 77.98994327293536,
+  "steps": 414,
+  "track": "silverstone_simple",
+  "track_length_m": 3643.172117978469
+}

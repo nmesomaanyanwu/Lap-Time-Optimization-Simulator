@@ -87,7 +87,7 @@ class RacingEnv(gym.Env):
             aero_model=AeroModel(),
             drivetrain=Drivetrain(),
         )
-        self.reward_calc = RewardCalculator(reward_weights)
+        self.reward_calc = RewardCalculator(reward_weights, track_length=track.total_length)
         self.physics_substeps = physics_substeps
         self.physics_dt = physics_dt
         self.action_dt = physics_substeps * physics_dt
@@ -117,7 +117,7 @@ class RacingEnv(gym.Env):
         start_heading = self.track.start_heading
 
         self.state = VehicleState(
-            x=start_x, y=start_y, heading=start_heading, vx=0.5
+            x=start_x, y=start_y, heading=start_heading, vx=10.0
         )
         self.step_count = 0
         self.prev_progress = 0.0
@@ -134,8 +134,9 @@ class RacingEnv(gym.Env):
         self, action: np.ndarray
     ) -> tuple[np.ndarray, float, bool, bool, dict[str, Any]]:
         steering = float(np.clip(action[0], -1.0, 1.0))
-        throttle = float(np.clip(action[1], 0.0, 1.0))
-        brake = float(np.clip(action[2], 0.0, 1.0))
+        accel = float(np.clip(action[1] if len(action) > 1 else 0.0, -1.0, 1.0))
+        throttle = max(0.0, accel)
+        brake = max(0.0, -accel)
 
         # Run physics sub-steps
         for _ in range(self.physics_substeps):
@@ -169,6 +170,7 @@ class RacingEnv(gym.Env):
             track_width=tq.track_width,
             steering_change=steering_change,
             slip_angle=self.state.slip_angle,
+            speed=self.state.speed,
             lap_completed=lap_completed,
         )
 

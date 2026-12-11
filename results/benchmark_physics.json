@@ -1,0 +1,75 @@
+{
+  "numpy": {
+    "engine": "NumPy",
+    "n_steps": 10000,
+    "total_time_s": 0.0805,
+    "steps_per_sec": 124283,
+    "us_per_step": 8.05
+  },
+  "jax_single": {
+    "engine": "JAX (JIT, single)",
+    "n_steps": 10000,
+    "compile_time_s": 0.1003,
+    "total_time_s": 0.1948,
+    "steps_per_sec": 51329,
+    "us_per_step": 19.48
+  },
+  "jax_batch": [
+    {
+      "engine": "JAX (vmap, N=1)",
+      "batch_size": 1,
+      "n_substeps": 5,
+      "n_iters": 200,
+      "compile_time_s": 0.1388,
+      "total_time_s": 25.8704,
+      "total_physics_steps": 1000,
+      "steps_per_sec": 39,
+      "us_per_step": 25870.41
+    },
+    {
+      "engine": "JAX (vmap, N=4)",
+      "batch_size": 4,
+      "n_substeps": 5,
+      "n_iters": 200,
+      "compile_time_s": 0.2123,
+      "total_time_s": 48.4864,
+      "total_physics_steps": 4000,
+      "steps_per_sec": 82,
+      "us_per_step": 12121.591
+    },
+    {
+      "engine": "JAX (vmap, N=16)",
+      "batch_size": 16,
+      "n_substeps": 5,
+      "n_iters": 200,
+      "compile_time_s": 0.351,
+      "total_time_s": 72.4508,
+      "total_physics_steps": 16000,
+      "steps_per_sec": 221,
+      "us_per_step": 4528.177
+    },
+    {
+      "engine": "JAX (vmap, N=64)",
+      "batch_size": 64,
+      "n_substeps": 5,
+      "n_iters": 200,
+      "compile_time_s": 0.2836,
+      "total_time_s": 78.4102,
+      "total_physics_steps": 64000,
+      "steps_per_sec": 816,
+      "us_per_step": 1225.159
+    },
+    {
+      "engine": "JAX (vmap, N=256)",
+      "batch_size": 256,
+      "n_substeps": 5,
+      "n_iters": 200,
+      "compile_time_s": 0.3697,
+      "total_time_s": 50.9311,
+      "total_physics_steps": 256000,
+      "steps_per_sec": 5026,
+      "us_per_step": 198.95
+    }
+  ],
+  "speedup_single": 0.41
+}

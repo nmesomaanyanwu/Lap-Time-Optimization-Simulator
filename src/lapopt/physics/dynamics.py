@@ -145,8 +145,10 @@ class VehicleDynamics:
         s.vy += (ay - s.vx * s.yaw_rate) * dt
         s.yaw_rate += yaw_accel * dt
 
-        # Clamp minimum forward speed to avoid reverse driving
+        # Clamp speed to physical limits
         s.vx = max(s.vx, 0.0)
+        s.vx = min(s.vx, 100.0)  # ~360 km/h hard cap
+        s.vy = max(-30.0, min(s.vy, 30.0))
 
         # Update heading and world-frame position
         s.heading += s.yaw_rate * dt

@@ -1,0 +1,16 @@
+{
+  "algorithm": "PPO",
+  "track": "simple_oval",
+  "track_length_m": 1219.9999999999993,
+  "total_timesteps": 500000,
+  "training_time_s": 658.1,
+  "eval_episodes": 3,
+  "completion_rate": 0.0,
+  "best_lap_time": null,
+  "mean_lap_time": null,
+  "max_speed_kmh": 238.1,
+  "mean_reward": -359.3,
+  "training_episodes": 0,
+  "training_completion_rate": 0.0,
+  "model_path": "results/ppo_simple_oval"
+}

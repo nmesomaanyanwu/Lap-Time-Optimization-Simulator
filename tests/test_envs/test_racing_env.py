@@ -30,7 +30,7 @@ class TestReset:
         env.reset(seed=42)
         # Step a few times
         for _ in range(10):
-            env.step(np.array([0.0, 0.5, 0.0]))
+            env.step(np.array([0.0, 0.5]))
         # Reset and check
         _, info = env.reset(seed=42)
         assert info["total_progress"] == 0.0
@@ -41,7 +41,7 @@ class TestStepBasics:
     def test_step_returns_correct_shapes(self, env):
         env.reset(seed=42)
         obs, reward, terminated, truncated, info = env.step(
-            np.array([0.0, 0.5, 0.0])
+            np.array([0.0, 0.5])
         )
         assert obs.shape == env.observation_space.shape
         assert isinstance(reward, float)
@@ -51,7 +51,7 @@ class TestStepBasics:
 
     def test_sim_time_advances(self, env):
         env.reset(seed=42)
-        _, _, _, _, info = env.step(np.array([0.0, 0.5, 0.0]))
+        _, _, _, _, info = env.step(np.array([0.0, 0.5]))
         expected_dt = env.physics_substeps * env.physics_dt
         assert abs(info["sim_time"] - expected_dt) < 1e-9
 
@@ -59,7 +59,7 @@ class TestStepBasics:
         env.reset(seed=42)
         n = 10
         for _ in range(n):
-            _, _, _, _, info = env.step(np.array([0.0, 0.5, 0.0]))
+            _, _, _, _, info = env.step(np.array([0.0, 0.5]))
         expected = n * env.physics_substeps * env.physics_dt
         assert abs(info["sim_time"] - expected) < 1e-6
 
@@ -93,7 +93,7 @@ class TestOffTrack:
         for _ in range(2000):
             # Hard right steering with throttle — should leave track
             _, _, terminated, truncated, info = env.step(
-                np.array([1.0, 1.0, 0.0])
+                np.array([1.0, 1.0])
             )
             if terminated or truncated:
                 done = True
@@ -110,7 +110,7 @@ class TestTimeout:
         done = False
         for _ in range(10):
             _, _, terminated, truncated, info = env.step(
-                np.array([0.0, 0.0, 0.0])
+                np.array([0.0, 0.0])
             )
             if terminated or truncated:
                 done = True
@@ -127,7 +127,7 @@ class TestReversePrevention:
         for _ in range(500):
             # Steer hard right with no throttle — should spin and go backward
             _, _, terminated, truncated, info = env.step(
-                np.array([-1.0, 0.0, 0.0])
+                np.array([-1.0, 0.0])
             )
             if terminated or truncated:
                 done = True
@@ -139,7 +139,7 @@ class TestReversePrevention:
 class TestDeterminism:
     def test_same_actions_same_outcome(self, env):
         """Fixed actions from the same seed produce identical trajectories."""
-        actions = [np.array([0.1, 0.5, 0.0]) for _ in range(20)]
+        actions = [np.array([0.1, 0.5]) for _ in range(20)]
 
         env.reset(seed=42)
         states1 = []
@@ -160,11 +160,11 @@ class TestDeterminism:
 class TestRewardComponents:
     def test_reward_info_has_components(self, env):
         env.reset(seed=42)
-        _, _, _, _, info = env.step(np.array([0.0, 0.5, 0.0]))
+        _, _, _, _, info = env.step(np.array([0.0, 0.5]))
         assert "reward_components" in info
         components = info["reward_components"]
         assert "progress" in components
-        assert "time" in components
+        assert "centering" in components
 
     def test_completion_gives_bonus(self):
         """When a lap is completed, the reward should include the completion bonus."""
@@ -177,6 +177,7 @@ class TestRewardComponents:
             track_width=12.0,
             steering_change=0.0,
             slip_angle=0.0,
+            speed=20.0,
             lap_completed=True,
         )
         assert components["completion"] > 0

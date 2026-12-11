@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Baseline",
+    "lap_completed": true,
+    "lap_time": 46.6,
+    "max_speed_kmh": 230.0,
+    "total_reward": 2300.7,
+    "termination": "lap_completed"
+  },
+  {
+    "name": "PPO",
+    "lap_completed": false,
+    "lap_time": null,
+    "max_speed_kmh": 238.1,
+    "total_reward": -359.3,
+    "termination": "off_track"
+  },
+  {
+    "name": "SAC",
+    "lap_completed": false,
+    "lap_time": null,
+    "max_speed_kmh": 87.0,
+    "total_reward": -1152.3,
+    "termination": "off_track"
+  }
+]

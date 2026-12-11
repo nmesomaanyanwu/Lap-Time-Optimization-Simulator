@@ -7,14 +7,13 @@ import gymnasium as gym
 
 
 def build_action_space() -> gym.spaces.Box:
-    """Continuous action space: [steering, throttle, brake].
+    """Continuous action space: [steering, accel].
 
     steering: [-1, 1]  (full left to full right)
-    throttle: [0, 1]
-    brake:    [0, 1]
+    accel:    [-1, 1]   (full brake to full throttle)
     """
     return gym.spaces.Box(
-        low=np.array([-1.0, 0.0, 0.0], dtype=np.float32),
-        high=np.array([1.0, 1.0, 1.0], dtype=np.float32),
+        low=np.array([-1.0, -1.0], dtype=np.float32),
+        high=np.array([1.0, 1.0], dtype=np.float32),
         dtype=np.float32,
     )

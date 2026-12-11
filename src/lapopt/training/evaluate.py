@@ -6,45 +6,44 @@ from typing import Any
 
 import numpy as np
 from stable_baselines3.common.base_class import BaseAlgorithm
-
-from lapopt.envs.racing_env import RacingEnv
+from stable_baselines3.common.vec_env import VecEnv
 
 
 def evaluate_model(
     model: BaseAlgorithm,
-    env: RacingEnv,
+    env: VecEnv | Any,
     n_episodes: int = 1,
 ) -> list[dict[str, Any]]:
     """Run deterministic rollouts and return per-episode summaries.
 
-    Parameters
-    ----------
-    model : BaseAlgorithm
-        A trained SB3 model.
-    env : RacingEnv
-        The racing environment (not vectorised).
-    n_episodes : int
-        Number of evaluation episodes to run.
-
-    Returns
-    -------
-    list[dict]
-        One summary dict per episode with lap time, max speed, etc.
+    Supports both VecEnv and plain Gymnasium env.
     """
+    is_vec = isinstance(env, VecEnv)
     results: list[dict[str, Any]] = []
 
     for _ in range(n_episodes):
-        obs, info = env.reset()
+        if is_vec:
+            obs = env.reset()
+        else:
+            obs, _ = env.reset()
         done = False
         total_reward = 0.0
         max_speed = 0.0
         telemetry: list[dict[str, Any]] = []
+        info: dict[str, Any] = {}
 
         while not done:
             action, _ = model.predict(obs, deterministic=True)
-            obs, reward, terminated, truncated, info = env.step(action)
-            done = terminated or truncated
-            total_reward += float(reward)
+            if is_vec:
+                obs, rewards, dones, infos = env.step(action)
+                reward = float(rewards[0])
+                done = bool(dones[0])
+                info = infos[0]
+            else:
+                obs, reward, terminated, truncated, info = env.step(action)
+                done = terminated or truncated
+                reward = float(reward)
+            total_reward += reward
             max_speed = max(max_speed, info.get("speed", 0.0))
             telemetry.append(info)
 

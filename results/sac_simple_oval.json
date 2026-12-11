@@ -1,0 +1,16 @@
+{
+  "algorithm": "SAC",
+  "track": "simple_oval",
+  "track_length_m": 1219.9999999999993,
+  "total_timesteps": 300000,
+  "training_time_s": 1828.4,
+  "eval_episodes": 3,
+  "completion_rate": 0.0,
+  "best_lap_time": null,
+  "mean_lap_time": null,
+  "max_speed_kmh": 87.0,
+  "mean_reward": -1152.3,
+  "training_episodes": 0,
+  "training_completion_rate": 0.0,
+  "model_path": "results/sac_simple_oval"
+}

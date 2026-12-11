@@ -1,0 +1,11 @@
+{
+  "sim_time": 28.65000000000168,
+  "lap_completed": false,
+  "termination_reason": "off_track",
+  "total_progress": 0.24373278236914597,
+  "total_reward": -200.79797998386798,
+  "max_speed_ms": 79.18655285901065,
+  "steps": 573,
+  "track": "monza",
+  "track_length_m": 3632.9002187073725
+}

@@ -97,16 +97,13 @@ class BaselineController:
         steer = ff_steer + p_steer + d_steer + lat_steer
         steer = float(np.clip(steer, -1.0, 1.0))
 
-        # --- Speed control ---
+        # --- Speed control (combined accel: positive=throttle, negative=brake) ---
         speed_error = target_speed - speed
         if speed_error > 1.0:
-            throttle = min(1.0, 0.3 + speed_error / 20.0)
-            brake = 0.0
+            accel = min(1.0, 0.3 + speed_error / 20.0)
         elif speed_error < -1.0:
-            throttle = 0.0
-            brake = min(1.0, -speed_error / 15.0)
+            accel = max(-1.0, speed_error / 15.0)
         else:
-            throttle = 0.2
-            brake = 0.0
+            accel = 0.2
 
-        return np.array([steer, throttle, brake], dtype=np.float32)
+        return np.array([steer, accel], dtype=np.float32)

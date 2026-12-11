@@ -36,6 +36,7 @@ class TelemetryCallback(BaseCallback):
             action = actions[i] if i < len(actions) else [0, 0, 0]
             reward = float(rewards[i]) if i < len(rewards) else 0.0
 
+            accel_val = float(action[1]) if len(action) > 1 else 0.0
             frame = TelemetryFrame(
                 run_id=self.run_id,
                 step=self.num_timesteps,
@@ -44,8 +45,8 @@ class TelemetryCallback(BaseCallback):
                 speed=info.get("speed", 0.0),
                 heading=info.get("heading", 0.0),
                 steering=float(action[0]),
-                throttle=float(action[1]),
-                brake=float(action[2]),
+                throttle=max(0.0, accel_val),
+                brake=max(0.0, -accel_val),
                 lateral_offset=info.get("lateral_offset", 0.0),
                 tire_slip=info.get("slip_angle", 0.0),
                 reward=reward,
